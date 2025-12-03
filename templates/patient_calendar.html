@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+<!-- [Flask/Jinja] Memakai variabel dari render_template untuk jadwal dan tabs -->
+{% block content %}
+<div class="summary">
+  <div class="stat">
+    <div class="stat-label">Active Medications</div>
+    <div class="stat-value">{{ active_count }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Pending Refills</div>
+    <div class="stat-value">{{ pending_refills }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Unread Messages</div>
+    <div class="stat-value">{{ unread }}</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <a class="btn tab" href="{{ url_for('patient_dashboard') }}">My Medications</a>
+  <a class="btn tab active" href="#">Calendar</a>
+</div>
+
+<div class="schedule">
+  <h3>Medication Schedule</h3>
+  <div class="list">
+    {% for s in schedule %}
+    <div class="sched-item">
+      <div>
+        <div class="title">{{ s.title }}</div>
+        <div class="subtitle">{{ s.subtitle }}</div>
+      </div>
+      <div class="time">
+        <div class="clock">{{ s.time }}</div>
+        <div class="date">{{ s.date }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

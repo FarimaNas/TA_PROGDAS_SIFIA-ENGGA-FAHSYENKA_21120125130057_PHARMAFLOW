@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+<!-- [Flask/Jinja] Render tabel pasien dari variabel 'patients' -->
+{% block content %}
+<div class="tabs">
+  <a class="btn tab" href="{{ url_for('doctor_dashboard') }}">Refill Requests</a>
+  <a class="btn tab active" href="#">Patients</a>
+  <a class="btn tab" href="{{ url_for('doctor_prescriptions') }}">Prescriptions</a>
+</div>
+
+<div class="card">
+  <h3>Patients</h3>
+  <table class="table">
+    <tr><th>Name</th><th>Email</th><th>Profile Complete</th><th>Medications</th></tr>
+    <!-- [Loop Jinja] for-each: iterasi setiap pasien p di patients -->
+    {% for p in patients %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.email }}</td>
+      <td><span class="badge {{ 'green' if p.profile_complete else 'yellow' }}">{{ 'yes' if p.profile_complete else 'no' }}</span></td>
+      <td>{{ p.med_count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

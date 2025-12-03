@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+<!-- [GUI] Panel Notifikasi untuk semua peran -->
+{% block content %}
+<div class="card" style="position:relative">
+  <h2>Notifications</h2>
+  <a class="notice close" href="{{ back_url }}" title="Close">✕</a>
+  <div class="notices">
+    <!-- [Loop Jinja] for-each: iterasi setiap notifikasi n di notes -->
+    {% for n in notes %}
+    <div class="notice {{ n.type }}">
+      <div class="notice-title">{{ n.title }}</div>
+      <div class="notice-desc">{{ n.desc }}</div>
+      <div class="notice-time">{{ n.time }}</div>
+      <div class="check">✓</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

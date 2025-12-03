@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+<!-- [Flask/Jinja] Dashboard pharmacy: render metrik dan antrean dengan url_for -->
+{% block content %}
+
+<div class="summary">
+  <div class="stat"><div class="stat-label">Orders in Queue</div><div class="stat-value">{{ metrics.orders }}</div></div>
+  <div class="stat"><div class="stat-label">Low Stock Items</div><div class="stat-value">{{ metrics.low }}</div></div>
+  <div class="stat"><div class="stat-label">Expiring Soon</div><div class="stat-value">{{ metrics.expiring }}</div></div>
+  <div class="stat"><div class="stat-label">Total Items</div><div class="stat-value">{{ metrics.total }}</div></div>
+</div>
+
+<div class="tabs">
+  <a class="btn tab active" href="#">Refill Queue</a>
+  <a class="btn tab" href="{{ url_for('pharmacy_inventory') }}">Inventory</a>
+</div>
+
+<div class="card">
+  <h3>Order Preparation Queue</h3>
+  <!-- [Loop Jinja] for-each dengan else: iterasi antrean to_process; tampilkan pesan jika kosong -->
+  {% for r in to_process %}
+  <div class="prep-card">
+    <div class="prep-header">
+      <div><strong>{{ r.email }}</strong><div class="muted">{{ r.med }}</div></div>
+      <span class="badge muted">low priority</span>
+    </div>
+    <div class="checklist">
+      <label><input type="checkbox"> Verify prescription</label>
+      <label><input type="checkbox"> Count medication</label>
+      <label><input type="checkbox"> Print and attach label</label>
+    </div>
+    <a class="btn solid" href="{{ url_for('pharmacy_process', email=r.email, med=r.med) }}">Mark as Ready</a>
+  </div>
+  {% else %}
+  <div class="muted">Tidak ada refill menunggu.</div>
+  {% endfor %}
+</div>
+
+{% endblock %}

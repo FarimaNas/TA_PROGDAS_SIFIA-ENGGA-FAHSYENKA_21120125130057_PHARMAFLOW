@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+<!-- [GUI] Dashboard Dokter: metrik, antrean persetujuan refill -->
+{% block content %}
+<div class="summary">
+  <div class="stat"><div class="stat-label">Total Patients</div><div class="stat-value">{{ metrics.total_patients }}</div></div>
+  <div class="stat"><div class="stat-label">Pending Refills</div><div class="stat-value">{{ metrics.pending_refills }}</div></div>
+  <div class="stat"><div class="stat-label">Approved Today</div><div class="stat-value">{{ metrics.approved_today }}</div></div>
+  <div class="stat"><div class="stat-label">Prescriptions</div><div class="stat-value">{{ metrics.prescriptions }}</div></div>
+</div>
+
+<div class="tabs">
+  <a class="btn tab active" href="#">Refill Requests</a>
+  <a class="btn tab" href="{{ url_for('doctor_patients') }}">Patients</a>
+  <a class="btn tab" href="{{ url_for('doctor_prescriptions') }}">Prescriptions</a>
+</div>
+
+<div class="card">
+  <h3>Refill Approval Queue</h3>
+  <div class="mt" style="display:flex;gap:8px">
+    <a class="btn outline" href="{{ url_for('doctor_refill_approve_all') }}">Approve All</a>
+    <a class="btn outline" href="{{ url_for('doctor_refill_reject_all') }}">Reject All</a>
+  </div>
+  <table class="table">
+    <tr><th>Patient</th><th>Medication</th><th>Request Date</th><th>Priority</th><th>Status</th><th>Actions</th></tr>
+    <!-- [Loop Jinja] for-each: iterasi setiap baris antrean pada queue_rows -->
+    {% for row in queue_rows %}
+    <tr>
+      <td>{{ row.patient }}</td>
+      <td>{{ row.medication }}</td>
+      <td>{{ row.date }}</td>
+      <td><span class="badge {{ 'red' if row.priority=='high' else ('yellow' if row.priority=='medium' else 'muted') }}">{{ row.priority }}</span></td>
+      <td><span class="badge {{ 'green' if row.status=='approved' else ('red' if row.status=='rejected' else 'yellow') }}">{{ row.status }}</span></td>
+      <td>
+        <a class="btn outline" href="{{ url_for('doctor_refill_action', index=loop.index0, action='approve') }}">Approve</a>
+        <a class="btn outline" href="{{ url_for('doctor_refill_action', index=loop.index0, action='reject') }}">Deny</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6"><span class="muted">Tidak ada permintaan refill pending.</span></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

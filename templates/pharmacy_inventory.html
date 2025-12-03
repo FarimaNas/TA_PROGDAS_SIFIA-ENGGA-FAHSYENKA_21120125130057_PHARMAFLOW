@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+<!-- [GUI] Halaman Inventory Pharmacy: form dan tabel status -->
+{% block content %}
+<div class="tabs">
+  <a class="btn tab" href="{{ url_for('pharmacy_dashboard') }}">Refill Queue</a>
+  <a class="btn tab active" href="#">Inventory</a>
+</div>
+
+<div class="card">
+  <h3>Inventory Management</h3>
+  <form method="post" action="{{ url_for('update_stock') }}" class="form mt">
+    <label>Medication</label>
+    <input name="name" required />
+    <label>Qty</label>
+    <input type="number" name="qty" required />
+    <label>Price</label>
+    <input type="number" name="price" required />
+    <label>Expiry</label>
+    <input name="exp" placeholder="YYYY-MM-DD" required />
+    <button class="btn solid">Save</button>
+  </form>
+  <div class="mt" style="display:flex;gap:8px">
+    <form method="post" action="{{ url_for('inventory_auto_replenish') }}">
+      <button class="btn outline">Auto Replenish Low Stock</button>
+    </form>
+    <form method="post" action="{{ url_for('inventory_cleanup_expired') }}">
+      <button class="btn outline">Cleanup Expired Items</button>
+    </form>
+  </div>
+  <table class="table">
+    <tr><th>Medication</th><th>Stock Level</th><th>Min Stock</th><th>Expiry Date</th><th>Status</th></tr>
+    <!-- [Loop Jinja] for-each: iterasi setiap item r di rows inventory -->
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.name }}</td>
+      <td>{{ r.level }}</td>
+      <td>{{ r.min }}</td>
+      <td>{{ r.exp }}</td>
+      <td><span class="badge status {{ 'green' if r.status=='in stock' else ('yellow' if r.status=='low stock' else 'red') }}">{{ r.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

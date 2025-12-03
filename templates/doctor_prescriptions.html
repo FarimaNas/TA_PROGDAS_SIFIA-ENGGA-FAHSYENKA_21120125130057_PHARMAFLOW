@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+<!-- [Flask/Jinja] Form POST dan render tabel resep menggunakan variabel 'rows' -->
+{% block content %}
+<div class="tabs">
+  <a class="btn tab" href="{{ url_for('doctor_dashboard') }}">Refill Requests</a>
+  <a class="btn tab" href="{{ url_for('doctor_patients') }}">Patients</a>
+  <a class="btn tab active" href="#">Prescriptions</a>
+</div>
+
+<div class="card">
+  <h3>Prescriptions</h3>
+  <form method="post" action="{{ url_for('doctor_prescriptions_add') }}" class="form mt">
+    <label>Patient Email</label>
+    <input name="patient" placeholder="patient@pharmaflow.com" required />
+    <label>Medication Name</label>
+    <input name="name" required />
+    <label>Dose</label>
+    <input name="dose" required />
+    <label>Frequency</label>
+    <input name="frequency" required />
+    <label>Refills</label>
+    <input type="number" name="refills" value="0" />
+    <button class="btn solid">Add Prescription</button>
+  </form>
+  <table class="table mt">
+    <tr><th>Patient</th><th>Medication</th><th>Status</th><th>Refills Left</th><th>Actions</th></tr>
+    <!-- [Loop Jinja] for-each: iterasi setiap resep r di rows -->
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.patient }}</td>
+      <td>{{ r.med }}</td>
+      <td><span class="badge {{ 'green' if r.status=='active' else ('yellow' if r.status=='pending' else 'muted') }}">{{ r.status }}</span></td>
+      <td>{{ r.refills }}</td>
+      <td>
+        <form method="post" action="{{ url_for('doctor_prescriptions_stop') }}" style="display:inline-flex;gap:6px;">
+          <input type="hidden" name="patient" value="{{ r.patient }}" />
+          <input type="hidden" name="med" value="{{ r.med }}" />
+          <button class="btn outline">Stop</button>
+        </form>
+        <form method="post" action="{{ url_for('doctor_prescriptions_refills') }}" style="display:inline-flex;gap:6px;">
+          <input type="hidden" name="patient" value="{{ r.patient }}" />
+          <input type="hidden" name="med" value="{{ r.med }}" />
+          <input type="number" name="refills" value="{{ r.refills }}" style="width:80px" />
+          <button class="btn outline">Set Refills</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

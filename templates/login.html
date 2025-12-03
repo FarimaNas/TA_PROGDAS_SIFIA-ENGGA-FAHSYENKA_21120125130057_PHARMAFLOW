@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- [Flask/Jinja] Template login: memakai url_for, form POST Flask, dan flash messages -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaFlow – Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="auth-card">
+    <div class="logo-circle">🔗</div>
+    <h1 class="title">PharmaFlow</h1>
+    <p class="subtitle">Medication Management Dashboard</p>
+    {% with msgs = get_flashed_messages() %}
+    {% if msgs %}
+      <div class="alert">{{ msgs[0] }}</div>
+    {% endif %}
+    {% endwith %}
+    <form method="post" class="form">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required />
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required />
+      <button class="btn solid" type="submit">Sign In</button>
+    </form>
+    <div class="register">
+      <details>
+        <summary>Buat akun pasien baru</summary>
+        <form method="post" action="{{ url_for('register') }}" class="form mt">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Masukkan username" required />
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Masukkan email" required />
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Masukkan password" required />
+          <button class="btn solid" type="submit">Daftar</button>
+        </form>
+      </details>
+    </div>
+  </div>
+</body>
+</html>

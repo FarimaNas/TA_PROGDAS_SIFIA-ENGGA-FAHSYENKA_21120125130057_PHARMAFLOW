@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="summary">
+  <div class="stat"><div class="stat-label">Active Medications</div><div class="stat-value">{{ active_count }}</div></div>
+  <div class="stat"><div class="stat-label">Pending Refills</div><div class="stat-value">{{ pending_refills }}</div></div>
+  <div class="stat"><div class="stat-label">Unread Messages</div><div class="stat-value">{{ unread }}</div></div>
+</div>
+
+<div class="tabs">
+  <a class="btn tab" href="{{ url_for('patient_dashboard') }}">My Medications</a>
+  <a class="btn tab" href="{{ url_for('patient_calendar') }}">Calendar</a>
+  <a class="btn tab active" href="#">Health Insights</a>
+</div>
+
+<div class="card">
+  <h3>AI-Powered Health Insights</h3>
+  <div class="insights">
+    {% for i in insights %}
+    <div class="insight {{ i.kind }}">
+      <div class="ins-title">{{ i.title }}</div>
+      <div class="ins-desc">{{ i.desc }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
